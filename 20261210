@@ -1,0 +1,54 @@
+do = input()
+advise = input()
+
+if do.count("a") >= advise.count("a"):
+    print("go")
+else:
+    print("no")
+
+
+
+r1, s = map(int,input().split())
+print(s*2-r1)
+
+
+
+a,b,c = map(int, input().split())
+if b >= c:
+    print(-1)
+else:
+    print(a//(c-b)+1)
+
+
+n = int(input())
+if n == 4 or n==7:
+    print(-1)
+else:
+    a = n//5 * 5
+    b = n-a
+
+    while True:
+        if b % 3 == 0:
+            
+            break
+
+        b += 5
+        a -= 5
+
+
+    print(a//5 + b//3)
+
+
+
+a,b,v = map(int,input().split())
+position = 0
+count = 0
+while position < v:
+    position += a
+    count += 1
+    if position >= v:
+        print(count)
+        break
+    else:
+        position -= b
+    
