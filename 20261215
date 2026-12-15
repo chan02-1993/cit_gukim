@@ -1,0 +1,45 @@
+close = 0
+sums = 0
+for i in range(10):
+    mushroom = int(input())
+    sums += mushroom
+    if abs(sums-100) < abs(close-100):
+        close = sums
+    elif abs(sums-100) == abs(close-100):
+        if sums > close:
+            close = sums
+        else:
+            continue
+print(close)
+    
+    
+n,m = map(int,input().split())
+
+cards = list(map(int, input().split()))
+close = 1
+for i in range(len(cards)):
+    for x in range(i+1,len(cards)):
+        for y in range(x+1,len(cards)):
+            if cards[i] + cards[x] + cards[y] <= m and cards[i] + cards[x] + cards[y] > close :  
+                close = cards[i] + cards[x] + cards[y]
+
+print(close)
+
+
+count = 0
+n,m = map(int, input().split())
+area = n*m
+for i in range(area-1):
+    area -= 1
+    count += 1
+print(count)
+
+dates = [31,28,31,30,31,30,31,31,30,31,30,31]
+time = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
+x,y = map(int,input().split())
+day = 0
+left = 0
+for i in range(x-1):
+    day += dates[i]
+left = day % 7
+print(time[(left + y) % 7])
