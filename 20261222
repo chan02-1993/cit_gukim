@@ -1,0 +1,67 @@
+n,m = map(int,input().split())
+chess= []
+results = []
+for i in range(n):
+    x = input()
+    chess.append(x)
+for x in range(n-7):
+    
+    for y in range(m-7):
+        count = 0
+        for a in range(8):
+            for z in range(8):
+                if (a + z) % 2 == 0:
+                    if chess[x + a][y + z] != 'W':
+                        count += 1
+                else:
+                    if chess[x + a][y + z] != 'B':
+                        count += 1
+
+            
+            results.append(count)
+minimum = results[0]
+for i in range(1,len(results)):
+    if results[1] <= minimum:
+        minimum = results[1]
+
+print(minimum)
+    
+    
+    
+row = []
+for i in range(19):
+    l = list(map(int,input().split()))
+    row.append(l)
+
+cx = [0, 1, 1, -1]
+cy = [1, 0, 1, 1]
+
+for y in range(19):
+    for x in range(19):
+        if row[x][y] == 1 or row[i][x] == 2:
+            count = row[x][y]
+            for i in range(4):
+                cnt = 1
+                nx = x+cx[i]
+                ny = y+cy[i]
+                while 0 <= nx < 19 and 0<=ny <19 and row[nx][ny] == count:
+                    cnt += 1
+                    nx += cx[i]
+                    ny += cy[i]
+                    if cnt == 5:
+                        px = x-cx[i]
+                        py = y-cy[i]
+                        if  0<=px < 19 and  0<=py< 19 and row[px][py] == count:
+                            break
+                        
+                        elif 0<=nx < 19 and 0<=ny < 19 and row[nx][ny] == count:
+                            break
+
+                        winner= count
+                        ans_x =x+1
+                        ans_y = y+1
+
+print(winner)
+if winner > 0:
+    print(ans_x,ans_y)
+                    
