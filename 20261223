@@ -1,0 +1,67 @@
+row = []
+for i in range(19):
+    l = list(map(int,input().split()))
+    row.append(l)
+
+cx = [0, 1, 1, -1]
+cy = [1, 0, 1, 1]
+winner = 0
+ans_x = 0
+ans_y = 0
+
+for x in range(19):
+    for y in range(19):
+        if row[x][y] == 1 or row[x][y] == 2:
+            count = row[x][y]
+            for i in range(4):
+                cnt = 1
+                nx = x+cx[i]
+                ny = y+cy[i]
+                while 0 <= nx < 19 and 0<=ny <19 and row[nx][ny] == count:
+                    cnt += 1
+                    nx += cx[i]
+                    ny += cy[i]
+                    if cnt == 5:
+                        px = x-cx[i]
+                        py = y-cy[i]
+                        if  0<=px < 19 and  0<=py< 19 and row[px][py] == count:
+                            break
+                        
+                        elif 0<=nx < 19 and 0<=ny < 19 and row[nx][ny] == count:
+                            break
+
+                        winner= count
+                        ans_x =x+1
+                        ans_y = y+1
+
+print(winner)
+if winner > 0:
+    print(ans_x,ans_y)
+                    
+def get(x,y,result):
+    s =0
+    for i in range(x,x+8):
+        for t in range(y,y+8):
+            if (i+t)%2 == 0:
+                if results[i][t] != 'W':
+                    s+=1
+            else:
+                if results[i][t] != 'B':
+                    s+= 1
+
+    return min(s,64-s)
+
+count = []
+n,m = map(int,input().split())
+results = []
+for i in range(n):
+    s = input()
+    results.append(s)
+for x in range(n-8+1):
+    for y in range(m-8+1):
+    
+        count.append(get(x,y,results))
+
+print(min(count))
+
+           
