@@ -1,0 +1,47 @@
+near = list(map(int,input().split()))
+bomb = input().split()
+result = []
+
+for i in range(len(near)-1):
+    count = 0
+    if bomb[i] == "*":
+        count =1
+    
+    for x in range(near[i]):
+        if count == near[i]:
+            result.append(bomb.count("*"))
+            break
+        else:
+            if bomb[i-x] == "*":
+                count += 1
+            else:
+                bomb[i-x] = "*"
+                count += 1
+                
+            if bomb[i+x] == "*":
+                count += 1
+            else:
+                bomb[i+x] = "*"
+                count += 1
+                
+    
+        
+
+print(result)
+n = int(input())
+planet = list(map(int,input().split()))
+c = planet[n-1]
+for i in range(n-1,0,-1):
+    if planet[i-1] > c:
+        c = planet[i-1]
+    if c > planet[i-1]:
+        d = 1
+        while True:
+            if planet[i-1] * d >= c:
+                c = planet[i-1] * d
+                break
+            d+=1
+    if planet[i-1] == c:
+        continue
+print(c)
+        
